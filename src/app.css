@@ -1,0 +1,243 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', 'Segoe UI', sans-serif;
+  background: #ffffff;
+  color: #0a0a0a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Top Navigation Bar */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(1.5rem, 5vw, 4rem);
+}
+
+.navbar .logo {
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.8px;
+  color: #0a0a0a;
+}
+
+.hamburger {
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.3s ease;
+}
+
+.hamburger span {
+  width: 24px;
+  height: 2px;
+  background: #0a0a0a;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 2px;
+}
+
+.hamburger.open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Mobile Menu Overlay */
+.menu-overlay {
+  position: fixed;
+  top: 72px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.menu-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.menu-overlay nav {
+  padding: 3rem clamp(1.5rem, 5vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.menu-overlay button {
+  background: none;
+  border: none;
+  font-size: 2.5rem;
+  font-weight: 400;
+  color: #0a0a0a;
+  text-align: left;
+  padding: 1rem 0;
+  cursor: pointer;
+  letter-spacing: -1.5px;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.5s forwards;
+}
+
+.menu-overlay button:nth-child(1) { animation-delay: 0.1s; }
+.menu-overlay button:nth-child(2) { animation-delay: 0.15s; }
+.menu-overlay button:nth-child(3) { animation-delay: 0.2s; }
+.menu-overlay button:nth-child(4) { animation-delay: 0.25s; }
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menu-overlay button:hover {
+  opacity: 0.6;
+  transform: translateX(8px);
+}
+
+.menu-overlay button.active {
+  font-weight: 500;
+}
+
+.menu-overlay .icon {
+  display: inline-block;
+  margin-right: 1rem;
+  font-size: 2rem;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  margin-top: 72px;
+  padding: clamp(2rem, 8vw, 6rem) clamp(1.5rem, 5vw, 4rem);
+  flex: 1;
+  width: 100%;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+section {
+  max-width: 920px;
+  margin: 0 auto;
+  animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+section h2 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 300;
+  margin-bottom: 1rem;
+  color: #0a0a0a;
+  letter-spacing: -2px;
+  line-height: 1;
+}
+
+section p {
+  font-size: 1.25rem;
+  font-weight: 300;
+  color: #666666;
+  line-height: 1.7;
+  margin-bottom: 3rem;
+  letter-spacing: -0.2px;
+}
+
+section .card {
+  background: #fafafa;
+  padding: clamp(2rem, 5vw, 3.5rem);
+  border-radius: 4px;
+  border: none;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-bottom: 2rem;
+}
+
+section .card:hover {
+  background: #f5f5f5;
+}
+
+section .card p {
+  font-size: 1.125rem;
+  color: #333333;
+  margin-bottom: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navbar {
+    height: 64px;
+    padding: 0 1.5rem;
+  }
+
+  .navbar .logo {
+    font-size: 1.25rem;
+  }
+
+  .main-content {
+    margin-top: 64px;
+    padding: 2rem 1.5rem;
+  }
+
+  .menu-overlay {
+    top: 64px;
+  }
+
+  .menu-overlay button {
+    font-size: 2rem;
+  }
+
+  section h2 {
+    letter-spacing: -1.5px;
+  }
+}
