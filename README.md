@@ -6,6 +6,8 @@
 
 SteganoLab is a comprehensive, browser-based tool designed to teach the fundamentals of steganography through hands-on experimentation with Least Significant Bit (LSB) embedding in PNG images. Built for students, educators, and security enthusiasts, it combines practical encoding/decoding capabilities with visualization tools and steganalysis techniques.
 
+Tool currently hosted at <a>https://lsb.hiddenprofessor.com</a>
+
 ---
 
 ## Features
